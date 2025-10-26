@@ -53,7 +53,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
-  final GlobalKey<HistoryScreenState> _historyKey = GlobalKey<HistoryScreenState>();
+  final GlobalKey<RefreshIndicatorState> _refreshKey = GlobalKey<RefreshIndicatorState>();
   
   List<Widget> _screens = [];
 
@@ -66,7 +66,7 @@ class _MainScreenState extends State<MainScreen> {
   void _rebuildScreens() {
     _screens = [
       const HomeScreen(),
-      HistoryScreen(key: _historyKey),
+      const HistoryScreen(),
       const SettingsScreen(),
     ];
   }
@@ -84,10 +84,6 @@ class _MainScreenState extends State<MainScreen> {
           setState(() {
             _currentIndex = index;
           });
-          // Trigger rebuild of history screen when switching to it
-          if (index == 1 && _historyKey.currentState != null) {
-            _historyKey.currentState!.refreshHistory();
-          }
         },
         destinations: const [
           NavigationDestination(

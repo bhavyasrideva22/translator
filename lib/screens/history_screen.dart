@@ -39,9 +39,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
     });
   }
 
-  void refreshHistory() {
-    _loadTranslations();
-  }
 
   Future<void> _deleteTranslation(Translation translation) async {
     await _storageService.deleteTranslation(translation);
@@ -259,8 +256,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     );
                   },
                 ),
-                  ),
-                ),
+              ),
     );
   }
 
